@@ -1,0 +1,85 @@
+{
+  "categories": [ "Dimension", "Flammable", "Tools", "Color", "Full Block" ],
+  "items": [
+    [
+      "Dirt",
+      [ "Overworld", "No", "Shovel, Hand", "Brown, Dark Brown", "Yes", "Overworld" ]
+    ],
+    [
+      "Grass Block",
+      [ "Overworld", "No", "Shovel, Hand", "Green, Brown", "Yes", "Flammable: No" ]
+    ],
+    [
+      "Cobblestone",
+      [ "Overworld", "No", "Pickaxe", "Gray", "Yes", "Pickaxe" ]
+    ],
+    [
+      "Oak Planks",
+      [ "Overworld", "Yes", "Axe, Hand", "Brown, Tan", "Yes", "Brown, Tan" ]
+    ],
+    [
+      "Oak Log",
+      [ "Overworld", "Yes", "Axe, Hand", "Brown, Beige", "Yes", "Full Block: Yes" ]
+    ],
+    [
+      "Soul Sand",
+      [ "Nether", "No", "Shovel, Hand", "Brown, Gray", "Yes", "Nether" ]
+    ],
+    [
+      "Nether Bricks",
+      [ "Nether", "No", "Pickaxe", "Black, Red", "Yes", "Pickaxe" ]
+    ],
+    [
+      "Glowstone",
+      [ "Nether", "No", "Any, Hand", "Yellow, Brown", "Yes", "Flammable: No" ]
+    ],
+    [
+      "Magma Block",
+      [ "Nether", "No", "Pickaxe", "Orange, Black", "Yes", "Orange, Black" ]
+    ],
+    [
+      "End Stone",
+      [ "End", "No", "Pickaxe", "Yellow, Gray", "Yes", "End" ]
+    ],
+    [
+      "Purpur Block",
+      [ "End", "No", "Pickaxe", "Purple, White", "Yes", "Purple, White" ]
+    ],
+    [
+      "Chorus Plant",
+      [ "End", "No", "Axe, Hand", "Purple, White", "No", "Full Block: No" ]
+    ],
+    [
+      "End Stone Bricks",
+      [ "End", "No", "Pickaxe", "Gray, Yellow", "Yes", "Pickaxe" ]
+    ],
+    [
+      "End Rod",
+      [ "End", "No", "Any, Hand", "White, Yellow", "No", "End" ]
+    ],
+    [
+      "Crafting Table",
+      [ "Overworld", "No", "Axe, Hand", "Brown, Dark Brown", "Yes", "Full Block: Yes" ]
+    ],
+    [
+      "Furnace",
+      [ "Overworld", "No", "Pickaxe", "Gray, Black", "Yes", "Overworld" ]
+    ],
+    [
+      "TNT",
+      [ "Overworld", "Yes", "Any, Hand", "Red, White", "Yes", "Flammable: Yes" ]
+    ],
+    [
+      "Snow Block",
+      [ "Overworld", "No", "Shovel, Hand", "White, Light Blue", "Yes", "Shovel, Hand" ]
+    ],
+    [
+      "Netherrack",
+      [ "Nether", "No", "Pickaxe", "Red, Brown", "Yes", "Red, Brown" ]
+    ],
+    [
+      "Weathered Cut Copper Stairs",
+      [ "Overworld", "No", "Pickaxe, Hand", "Green, Brown", "Yes", "Pickaxe, Hand" ]
+    ]
+  ]
+}

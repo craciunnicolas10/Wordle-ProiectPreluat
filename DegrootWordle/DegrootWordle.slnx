@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DegrootWordle/DegrootWordle.vcxproj" Id="98ec101a-0646-405a-858d-b1504ba7eb14" />
+  <Project Path="GUI/GUI.vcxproj" Id="d9097746-66b5-47d8-b4bb-aa5d2d3ad240" />
+  <Project Path="Setup1/Setup1.vdproj" Type="Installer">
+    <Build Solution="Debug|x64" />
+  </Project>
+  <Project Path="Tester/Tester.vcxproj" Id="fac12770-84dc-4e5b-a4cb-7432c3a82ef5" />
+</Solution>
