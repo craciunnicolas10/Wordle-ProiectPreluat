@@ -1,4 +1,7 @@
 #pragma once
+#include <unordered_map>
+#include <utility>
+
 #include "IListener.h"
 #include "IGuessedItem.h"
 #include "IPlayer.h"
@@ -15,7 +18,7 @@ public:
 
 	virtual void LoadItems(const std::string& path) = 0;
 	virtual std::vector<std::string> GetCategories() = 0;
-	virtual std::string GetCategory(size_t& categoryIndex) = 0;
+	virtual std::string GetCategory(size_t categoryIndex) = 0;
 	virtual std::unordered_map<std::string, std::shared_ptr<IItem>> GetItems() = 0;
 	virtual std::shared_ptr<IItem> GetItem(const std::string& name) = 0;
 	virtual std::shared_ptr<IItem> GetMainItem() = 0;
@@ -30,7 +33,7 @@ public:
 	virtual void LoadPlayers() = 0;
 	virtual std::vector<std::pair<std::string, std::string>> GetPlayers() = 0;
 	virtual void AddPlayer(const std::string& name) = 0;
-	virtual void SetPlayer(const size_t& position) = 0;
+	virtual void SetPlayer(size_t position) = 0;
 	virtual std::shared_ptr<IPlayer> GetPlayer() = 0;
 	
 	virtual GameStatus GetStatus() = 0;

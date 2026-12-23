@@ -24,7 +24,7 @@ class MockHistory : public IHistory
 {
 public:
     MOCK_METHOD(std::vector<std::shared_ptr<IGuessedItem>>, GetItems, (), (override));
-    MOCK_METHOD(std::shared_ptr<IGuessedItem>, GetItem, (size_t& position), (override));
+    MOCK_METHOD(std::shared_ptr<IGuessedItem>, GetItem, (size_t position), (override));
     MOCK_METHOD(void, AddItem, (std::shared_ptr<IGuessedItem> item), (override));
 };
 

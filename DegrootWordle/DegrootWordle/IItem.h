@@ -1,5 +1,6 @@
 #pragma once
-#include <iostream>
+#include <memory>
+#include <string>
 #include <vector>
 
 class IItem {
@@ -9,5 +10,5 @@ public:
 	virtual std::string GetName() = 0;
 	virtual size_t GetCategoriesSize() = 0;
 	virtual std::vector<std::string> GetCategories() = 0;
-	virtual std::string GetCategory(size_t& categoryIndex) = 0;
+	virtual std::string GetCategory(size_t categoryIndex) = 0;
 };

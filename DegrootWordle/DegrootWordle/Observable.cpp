@@ -7,17 +7,12 @@ void Observable::AddListener(const std::shared_ptr<IListener>& listener)
 
 void Observable::RemoveListener(const std::shared_ptr<IListener>& listener)
 {
-	auto func = [listener](std::shared_ptr<IListener> el)
-		{
-			return el == listener;
-		};
-
-	m_listeners.erase(std::remove_if(m_listeners.begin(), m_listeners.end(), func), m_listeners.end());
+	std::erase(m_listeners, listener);
 }
 
 void Observable::NotifyAll()
 {
-	for (auto it : m_listeners) {
-		it->OnChange();
-	};
+	for (const auto& listener : m_listeners) {
+		listener->OnChange();
+	}
 }

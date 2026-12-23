@@ -1,6 +1,6 @@
 #include "Item.h"
 
-Item::Item(std::string name,std::vector<std::string>& categories,size_t& size):m_name(name)
+Item::Item(const std::string& name, const std::vector<std::string>& categories, size_t size):m_name(name)
 {
 	m_categories.reserve(size);
 	m_categories = categories;
@@ -21,25 +21,23 @@ std::vector<std::string> Item::GetCategories()
 	return m_categories;
 }
 
-std::string Item::GetCategory(size_t& categoryIndex)
+std::string Item::GetCategory(size_t categoryIndex)
 {
 	return m_categories[categoryIndex];
 }
 
-std::unordered_set<std::string> Item::Split(std::string st, std::string criteria)
+std::unordered_set<std::string> Item::Split(const std::string& text, const std::string& separator)
 {
-	std::unordered_set<std::string> finalst;
-	while (st.size() > 0) {
-		auto pos=st.find(criteria);
-		if (pos != st.npos) {
-			finalst.insert(st.substr(0, pos));
-			st.erase(0, pos+criteria.size());
+	std::unordered_set<std::string> parts;
+	size_t start = 0;
+	while (start < text.size()) {
+		const size_t end = text.find(separator, start);
+		if (end == std::string::npos) {
+			parts.insert(text.substr(start));
+			break;
 		}
-		else {
-			finalst.insert(st);
-			st.clear();
-			return finalst;
-		}
+		parts.insert(text.substr(start, end - start));
+		start = end + separator.size();
 	}
-	return finalst;
+	return parts;
 }
