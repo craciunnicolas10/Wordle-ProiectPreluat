@@ -4,39 +4,35 @@ void UIManager::Run(const std::unique_ptr<IGame>& game)
 {
     m_game = game.get();
     m_screen = Screen::SaveSelect;
-    game->AddListener(std::shared_ptr<IListener>(this, [](IListener*) {}));
 
-    bool running = true;
-    while (running)
+    // The UIManager is owned by the caller, so the pointer must not delete it
+    const std::shared_ptr<IListener> self(this, [](IListener*) {});
+    game->AddListener(self);
+
+    while (OpenCurrentScreen(game))
+        m_screen = NextScreen(m_screen);
+
+    game->RemoveListener(self);
+}
+
+bool UIManager::OpenCurrentScreen(const std::unique_ptr<IGame>& game)
+{
+    switch (m_screen)
     {
-        int result = 0;
-        switch (m_screen)
-        {
-        case Screen::SaveSelect:
-            result = m_saveSelectWindow.Open(game);
-            if (result == 1)
-                m_screen = Screen::Main;
-            else
-                running = false;
-            break;
-        case Screen::Main:
-            result = m_mainWindow.Open(game);
-            if (result == 1)
-                m_screen = Screen::Inventory;
-            else
-                running = false;
-            break;
-        case Screen::Inventory:
-            result = m_inventoryWindow.Open(game);
-            if (result == 1)
-                m_screen = Screen::Main;
-            else
-                running = false;
-            break;
-        }
+    case Screen::SaveSelect:
+        return m_saveSelectWindow.Open(game);
+    case Screen::Main:
+        return m_mainWindow.Open(game);
+    case Screen::Inventory:
+        return m_inventoryWindow.Open(game);
     }
+    return false;
+}
 
-    game->RemoveListener(std::shared_ptr<IListener>(this, [](IListener*) {}));
+UIManager::Screen UIManager::NextScreen(Screen screen)
+{
+    // SaveSelect and Inventory both lead to the main window
+    return screen == Screen::Main ? Screen::Inventory : Screen::Main;
 }
 
 void UIManager::OnChange()

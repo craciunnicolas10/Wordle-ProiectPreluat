@@ -1,5 +1,4 @@
 #pragma once
-#pragma once
 
 #include "raylib.h"
 
@@ -12,4 +11,7 @@ public:
     static float scale;
 
     static void FullScreen();
+
+    // Recomputes the sizes that depend on the window; called once per frame
+    static void Update();
 };

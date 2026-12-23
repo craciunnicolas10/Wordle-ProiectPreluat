@@ -157,6 +157,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\GUI\MainWindow.cpp" />
+    <ClCompile Include="..\GUI\UIComponents.cpp" />
     <ClCompile Include="..\GUI\WindowOptions.cpp" />
     <ClCompile Include="DefectTests.cpp" />
     <ClCompile Include="GameTests.cpp" />

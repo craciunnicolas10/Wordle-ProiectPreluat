@@ -20,6 +20,10 @@ private:
         Inventory
     };
 
+    // Returns false when the user closed the window
+    bool OpenCurrentScreen(const std::unique_ptr<IGame>& game);
+    static Screen NextScreen(Screen screen);
+
     Screen m_screen = Screen::SaveSelect;
     IGame* m_game = nullptr;
     SaveSelectWindow m_saveSelectWindow;

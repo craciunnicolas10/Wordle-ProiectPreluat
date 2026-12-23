@@ -1,10 +1,19 @@
 #include "InventoryWindow.h"
 
+#include <algorithm>
+
+#include "UIComponents.h"
+
+namespace
+{
+	constexpr int gridRows = 5;
+	constexpr int gridColumns = 10;
+}
 
 void InventoryWindow::Refresh(IGame* game)
 {
 	m_game = game;
-    m_itemTextures = LoadInventory();
+	m_itemTextures = LoadInventory();
 }
 
 std::vector<Texture2D> InventoryWindow::LoadInventory()
@@ -12,19 +21,53 @@ std::vector<Texture2D> InventoryWindow::LoadInventory()
 	std::vector<Texture2D> itemTextures;
 	for (const auto& item : m_game->GetPlayer()->GetHistory()->GetItems())
 	{
-		std::string itemName = item->GetName();
-		std::string imagePath = "Resources/Images/" + itemName + ".png";
-		Texture2D texture = LoadTexture(imagePath.c_str());
-		itemTextures.push_back(texture);
-	} 
-    return itemTextures;
+		const std::string imagePath = "Resources/Images/" + item->GetName() + ".png";
+		itemTextures.push_back(LoadTexture(imagePath.c_str()));
+	}
+	return itemTextures;
 }
 
-int InventoryWindow::Open(const std::unique_ptr<IGame>& game)
+void InventoryWindow::DrawTitle(Rectangle panel)
 {
 	const char* title = "Inventory";
-	Rectangle panelRec = { 0,0,0,0 };
-	Rectangle panelContentRec = { 0, 0, 0, 0 };
+	const int fontSize = WindowOptions::fontSize;
+	const Rectangle titleRec = { panel.x, panel.y - panel.height / 10.0f - panel.height / 50.0f,
+		panel.width, panel.height / 10.0f + panel.height / 100.0f };
+
+	DrawRectangleRec(titleRec, GRAY);
+	DrawRectangleLinesEx(titleRec, std::max(1.0f, WindowOptions::scale), BLACK);
+	DrawText(title, (int)(titleRec.x + (titleRec.width / 2) - MeasureText(title, fontSize) / 2),
+		(int)(titleRec.y + (titleRec.height - fontSize) / 2), fontSize, WHITE);
+}
+
+void InventoryWindow::DrawItemGrid(Rectangle panel, Vector2 scroll)
+{
+	const float contentX = panel.x + scroll.x;
+	const float contentY = panel.y + scroll.y;
+
+	for (int row = 0; row < gridRows; row++)
+	{
+		const float cellY = (float)(contentY + panel.height / 50.0f + row * panel.height / 5.5);
+		for (int column = 0; column < gridColumns; column++)
+		{
+			const float cellX = (float)(contentX + panel.width / 50.0f + column * panel.width / 10.5);
+			const Rectangle cell = { cellX, cellY, panel.width / 11, panel.height / 6 };
+			DrawRectangle((int)cell.x, (int)cell.y, (int)cell.width, (int)cell.height, LIGHTGRAY);
+			DrawRectangleLinesEx(cell, std::max(1.0f, WindowOptions::scale), BLACK);
+
+			const size_t itemIndex = row * gridColumns + column;
+			if (itemIndex < m_itemTextures.size())
+			{
+				const Texture2D& texture = m_itemTextures[itemIndex];
+				DrawTexturePro(texture, { 0, 0, (float)texture.width, (float)texture.height },
+					cell, { 0, 0 }, 0, WHITE);
+			}
+		}
+	}
+}
+
+bool InventoryWindow::Open(const std::unique_ptr<IGame>& game)
+{
 	Rectangle panelView = { 0, 0, 0, 0 };
 	Vector2 panelScroll = { 0, 0 };
 
@@ -35,92 +78,37 @@ int InventoryWindow::Open(const std::unique_ptr<IGame>& game)
 
 	SetTargetFPS(60);
 
-	bool openInventory = true;
-
-	while (!WindowShouldClose())
+	bool goBack = false;
+	while (!goBack && !WindowShouldClose())
 	{
-		WindowOptions::FullScreen();
-		// Update----------------------------------------------------------------------------------------------
-		// ------------------------------------------------------------------------------------------------
-
-		WindowOptions::screenWidth = GetScreenWidth();
-		WindowOptions::screenHeight = GetScreenHeight();
-		WindowOptions::scale = std::min(WindowOptions::screenWidth / 800.0f, WindowOptions::screenHeight / 450.0f);
-		WindowOptions::fontSize = (int)(20.0f * WindowOptions::scale);
-		GuiSetStyle(DEFAULT, TEXT_SIZE, WindowOptions::fontSize);
+		// Update
+		WindowOptions::Update();
 		GuiSetStyle(DEFAULT, BACKGROUND_COLOR, ColorToInt(GRAY));
-		float panelWidth = std::min(WindowOptions::screenWidth * 0.9f, 700.0f * WindowOptions::scale);
-		float panelHeight = std::min(WindowOptions::screenHeight * 0.8f, 400.0f * WindowOptions::scale);
-		panelRec = { WindowOptions::screenWidth / 2.0f - panelWidth / 2.0f ,WindowOptions::screenHeight / 2.0f - panelHeight / 2.0f , panelWidth , panelHeight };
-		panelContentRec = { 0, 0, panelWidth - 20.0f * WindowOptions::scale , panelHeight };
-		Rectangle titleRec = { panelRec.x, panelRec.y - panelHeight / 10.0f - panelHeight / 50.0f, panelWidth, panelHeight / 10.0f + panelHeight / 100.0f };
-		Vector2 mouse = GetMousePosition();
 
-		// Draw --------------------------------------------------------------
-		// --------------------------------------------------------------------------------
+		const float scale = WindowOptions::scale;
+		const float screenWidth = (float)WindowOptions::screenWidth;
+		const float screenHeight = (float)WindowOptions::screenHeight;
+		const float panelWidth = std::min(screenWidth * 0.9f, 700.0f * scale);
+		const float panelHeight = std::min(screenHeight * 0.8f, 400.0f * scale);
+		const Rectangle panel = { screenWidth / 2.0f - panelWidth / 2.0f, screenHeight / 2.0f - panelHeight / 2.0f,
+			panelWidth, panelHeight };
+		const Rectangle panelContent = { 0, 0, panelWidth - 20.0f * scale, panelHeight };
+		const Rectangle backButton = { screenWidth - 140.0f * scale, screenHeight - 40.0f * scale,
+			120.0f * scale, 30.0f * scale };
 
+		// Draw
 		BeginDrawing();
 		ClearBackground(DARKGRAY);
-		DrawRectangleRec(titleRec, GRAY);
-		DrawRectangleLinesEx(titleRec, std::max(1.0f, WindowOptions::scale), BLACK);
-		DrawText(title, (int)(titleRec.x + (titleRec.width / 2) - MeasureText(title, WindowOptions::fontSize) / 2),
-			(int)(titleRec.y + (titleRec.height - WindowOptions::fontSize) / 2), WindowOptions::fontSize, WHITE);
+		DrawTitle(panel);
 
-		GuiScrollPanel(panelRec, NULL, panelContentRec,
-			&panelScroll, &panelView);
-
-		BeginScissorMode(
-			(int)panelView.x,
-			(int)panelView.y,
-			(int)panelView.width,
-			(int)panelView.height
-		);
-
-		float contentX = (panelRec.x + panelScroll.x);
-		float contentY = (panelRec.y + panelScroll.y);
-
-		for (int i = 0; i < 5; i++)
-		{
-			float saveY = contentY + panelHeight / 50.0f + i * panelHeight / 5.5;
-			for (int j = 0; j < 10; j++)
-			{
-				float saveX = contentX + panelWidth / 50.0f + j * panelWidth / 10.5;
-				Rectangle buttonRec = { saveX , saveY, panelWidth / 11 , panelHeight / 6 };
-				DrawRectangle(buttonRec.x, buttonRec.y, buttonRec.width, buttonRec.height, LIGHTGRAY);
-				DrawRectangleLinesEx(buttonRec, std::max(1.0f, WindowOptions::scale), BLACK);
-
-				int itemIndex = i * 10 + j;
-				if (itemIndex < (m_itemTextures.size()))
-				{
-					Texture2D& itemTexture = m_itemTextures[itemIndex];
-					Rectangle sourceRec = { 0, 0, (float)itemTexture.width, (float)itemTexture.height };
-					Rectangle destinationRec = { buttonRec.x, buttonRec.y, buttonRec.width, buttonRec.height };
-					DrawTexturePro(itemTexture, sourceRec, destinationRec, { 0, 0 }, 0, WHITE);
-				}
-			}
-		}
-
+		GuiScrollPanel(panel, NULL, panelContent, &panelScroll, &panelView);
+		BeginScissorMode((int)panelView.x, (int)panelView.y, (int)panelView.width, (int)panelView.height);
+		DrawItemGrid(panel, panelScroll);
 		EndScissorMode();
 
-		Rectangle button = { WindowOptions::screenWidth - 140.0f * WindowOptions::scale,WindowOptions::screenHeight - 40.0f * WindowOptions::scale,120.0f * WindowOptions::scale,30.0f * WindowOptions::scale };
-		bool inventoryHovered = CheckCollisionPointRec(mouse, button);
-		DrawRectangleRec(button, inventoryHovered ? DARKGRAY : GRAY);
-		DrawRectangleLinesEx(button, std::max(1.0f, WindowOptions::scale), BLACK);
-		DrawText("Back", (int)(button.x + (button.width - MeasureText("Back", WindowOptions::fontSize)) / 2.0f),
-			(int)(button.y + (button.height - WindowOptions::fontSize) / 2.0f), WindowOptions::fontSize, WHITE);
-
-		if (inventoryHovered && IsMouseButtonPressed(MOUSE_BUTTON_LEFT))
-			openInventory = false;
-
+		goBack = UIComponents::DrawButton("Back", backButton);
 		EndDrawing();
-
-		if (!openInventory)
-		{
-			CloseWindow();
-           return 1;
-		}
 	}
 	CloseWindow();
-	return 0;
+	return goBack;
 }
-

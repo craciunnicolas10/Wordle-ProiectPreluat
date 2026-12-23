@@ -156,14 +156,16 @@
     <ClInclude Include="MainWindow.h" />
     <ClInclude Include="raygui.h" />
     <ClInclude Include="SaveSelectWindow.h" />
+    <ClInclude Include="UIComponents.h" />
     <ClInclude Include="UIManager.h" />
     <ClInclude Include="WindowOptions.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="InventoryWindow.cpp" />
     <ClCompile Include="MainWindow.cpp" />
-    <ClCompile Include="SaveSelectWIndow.cpp" />
+    <ClCompile Include="SaveSelectWindow.cpp" />
     <ClCompile Include="Source.cpp" />
+    <ClCompile Include="UIComponents.cpp" />
     <ClCompile Include="UIManager.cpp" />
     <ClCompile Include="WindowOptions.cpp" />
   </ItemGroup>
